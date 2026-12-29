@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "format": "obj",
+  "unit": "mm",
+  "bounds": {
+    "min": [
+      0,
+      0,
+      0
+    ],
+    "max": [
+      20,
+      20,
+      20
+    ],
+    "size": [
+      20,
+      20,
+      20
+    ]
+  },
+  "vertices": 8,
+  "triangles": 12,
+  "analyzedTriangles": 12,
+  "edges": 18,
+  "surfaceArea": 2400,
+  "components": 1,
+  "issues": {
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "windingConflicts": 0,
+    "splitFanVertices": 0,
+    "degenerateTriangles": 0,
+    "duplicateTriangles": 0
+  },
+  "watertight": true,
+  "samples": {
+    "boundaryEdges": [],
+    "nonManifoldEdges": [],
+    "windingConflicts": [],
+    "splitFanVertices": [],
+    "degenerateTriangles": [],
+    "duplicateTriangles": []
+  }
+}

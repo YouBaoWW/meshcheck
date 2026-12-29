@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:">
+  <title>MeshCheck · Local mesh inspector</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../src/parse.js"></script>
+  <script defer src="../src/meshcheck.js"></script>
+  <script defer src="../src/report.js"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#10605e" d="M2 10 18 1l16 9v16l-16 9-16-9z"/>
+        <path fill="#54d8c4" d="M2 10 18 1l16 9-16 9z"/><path fill="#27a89e" d="M2 10 18 19v16L2 26z"/>
+        <path d="m9 17 8 8 13-14" fill="none" stroke="white" stroke-width="3.5"/></svg>
+      <h1>MeshCheck</h1>
+      <span>Offline inspector</span>
+    </div>
+    <button id="open" class="primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v3h18v-3M12 3v13m-6-7 6-6 6 6"/></svg>
+      Open mesh
+    </button>
+    <input type="file" id="file" accept=".stl,.obj" hidden>
+  </header>
+  <noscript>Enable JavaScript for local mesh inspection.</noscript>
+  <p id="error" hidden role="alert"></p>
+  <main>
+    <section class="viewport" aria-label="Model preview">
+      <div class="toolbar">
+        <select id="models" aria-label="Choose example mesh"></select>
+        <div class="actions">
+          <button id="wire" aria-pressed="true">Wireframe</button>
+          <button id="reset" title="Reset view" aria-label="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
+          </button>
+        </div>
+      </div>
+      <canvas id="model" tabindex="0" aria-label="Mesh preview. Drag or use arrow keys to turn. Use plus or minus to zoom and Home to reset."></canvas>
+      <div class="viewFoot">
+        <span id="hint">Drag to rotate · Scroll to zoom</span>
+        <div class="actions">
+          <button id="out" aria-label="Zoom out">−</button>
+          <button id="in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Inspection results">
+      <div id="result" role="status"></div>
+      <section>
+        <div class="row">
+          <h2>Bounding box</h2>
+          <select id="unit" aria-label="Unit label, no conversion" title="Label only. No conversion."></select>
+        </div>
+        <dl id="size"></dl>
+        <p>Changing units only changes the label.</p>
+      </section>
+      <section>
+        <h2>Geometry</h2>
+        <dl id="stats"></dl>
+      </section>
+      <section>
+        <h2>Diagnostics</h2>
+        <dl id="issues"></dl>
+        <details>
+          <summary>How to read this check</summary>
+          <p>Colored edges and split vertices show through the surface. Degenerate and duplicate triangles are omitted from the preview, area and topology. Reports include sample locations or triangle numbers.</p>
+          <p>Watertight requires a nonempty mesh with zero listed issues. Positions must match exactly. Separate closed shells can pass. Intersections, thickness and manufacturing suitability are unchecked.</p>
+        </details>
+      </section>
+      <div class="downloads">
+        <button id="json">Save JSON</button>
+        <button id="html">Save HTML</button>
+      </div>
+    </aside>
+  </main>
+  <footer>Drop one STL or OBJ file here · Up to 8 MiB and 60,000 triangles · Files stay on this device</footer>
+</body>
+</html>

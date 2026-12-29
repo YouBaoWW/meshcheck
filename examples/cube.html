@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>MeshCheck inspection</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#152f43;margin:3rem auto;padding:0 5%;max-width:44rem}
+h1{font-size:1.2rem}h2{margin-top:2rem}strong{color:#046749;font-size:2rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #d0dee3;text-align:left;padding:.4rem}td{text-align:right}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}p{color:#415767}tr,h2,h3{break-inside:avoid}
+</style>
+<h1>MeshCheck / OBJ</h1>
+<strong>Watertight</strong>
+<p>Strict topology check on exact positions. No intersection, thickness or manufacturing checks.</p>
+<h2>Measurements</h2>
+<table><tr><th scope="row">Unit label</th><td>mm</td></tr>
+<tr><th scope="row">min (X, Y, Z)</th><td>0, 0, 0</td></tr>
+<tr><th scope="row">max (X, Y, Z)</th><td>20, 20, 20</td></tr>
+<tr><th scope="row">size (X, Y, Z)</th><td>20, 20, 20</td></tr>
+<tr><th scope="row">Surface area (squared units)</th><td>2400</td></tr>
+<tr><th scope="row">Unique positions</th><td>8</td></tr>
+<tr><th scope="row">Input triangles</th><td>12</td></tr>
+<tr><th scope="row">Analyzed triangles</th><td>12</td></tr>
+<tr><th scope="row">Edges</th><td>18</td></tr>
+<tr><th scope="row">Edge-connected components</th><td>1</td></tr></table>
+<p>Unit labels do not rescale coordinates. Bounds include all referenced positions. Area and topology exclude duplicates and degenerates.</p>
+<h2>Diagnostics</h2><table><tr><th scope="row">Boundary edges</th><td>0</td></tr>
+<tr><th scope="row">Non-manifold edges</th><td>0</td></tr>
+<tr><th scope="row">Winding conflicts</th><td>0</td></tr>
+<tr><th scope="row">Split vertex fans</th><td>0</td></tr>
+<tr><th scope="row">Degenerate triangles</th><td>0</td></tr>
+<tr><th scope="row">Duplicate triangles</th><td>0</td></tr></table>
+
+</html>

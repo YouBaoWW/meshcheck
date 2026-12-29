@@ -1,0 +1,15 @@
+{
+  "name": "meshcheck-offline",
+  "version": "0.1.0",
+  "description": "Inspect STL and OBJ topology and dimensions locally in a browser or terminal",
+  "license": "MIT",
+  "private": true,
+  "main": "src/meshcheck.js",
+  "bin": { "meshcheck": "src/cli.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "examples": "node tools/examples.js",
+    "check": "node --check web/viewer.js && node tools/examples.js --check && node --test"
+  }
+}
